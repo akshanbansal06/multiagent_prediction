@@ -13,6 +13,8 @@ def run_trust(forecasts, outcomes, method):
     used = np.zeros((n, k))
     for t in range(n):
         valid = np.array([is_valid(forecasts[t, i]) for i in range(k)])
+        if hasattr(method, "see"):                       # methods that look at this round's forecasts
+            method.see(forecasts[t], valid)
         w = method.weights() * valid                     # rejected agents get no say
         w = w / w.sum() if w.sum() > 0 else valid / valid.sum()
         combined[t] = w @ np.nan_to_num(forecasts[t])

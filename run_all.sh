@@ -11,3 +11,4 @@ mkdir -p results
   echo; echo "=== Trust comparison ===";   python -m experiments.run_compare
 } 2>&1 | tee results/run_all.txt
 python -m experiments.significance | tee -a results/run_all.txt
+python -m experiments.cost_scaling | tee -a results/run_all.txt

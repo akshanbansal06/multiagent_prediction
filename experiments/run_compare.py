@@ -3,7 +3,7 @@ import itertools
 import numpy as np
 import pandas as pd
 from src.faults.faults import FAULTS
-from src.trust.methods import EqualWeights, Hedge, DiscountedHedge
+from src.trust.methods import EqualWeights, Hedge, DiscountedHedge, BetaReputation, KrumStyle
 from src.trust.composite import Composite
 from src.trust.aggregator import run_trust
 from src.evaluation.metrics import rps_batch
@@ -50,6 +50,8 @@ METHODS = {
     "Equal": lambda: EqualWeights(5),
     "Hedge": lambda: Hedge(5, eta=3.0),
     "Disc. Hedge": lambda: DiscountedHedge(5, eta=3.0, gamma=0.995),
+    "Beta": lambda: BetaReputation(5),
+    "Krum-style": lambda: KrumStyle(5, f=1),
     "Composite": lambda: Composite(5, *best),
     "Comp. all": lambda: Composite(5, best[0], 0.1, 0.5),   # every signal switched on
 }
