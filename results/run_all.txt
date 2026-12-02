@@ -1,6 +1,6 @@
 === Tests ===
 ......................................                                   [100%]
-38 passed in 4.76s
+38 passed in 4.67s
 
 === Agents vs bookmaker ===
 Tuning xi on 2015-16 to 2018-19 ...
@@ -44,7 +44,7 @@ overconfident       0.2056     0.2027                    0.000
 sleeper             0.2174     0.2049                    0.379
 invalid             0.2080     0.2027                    0.000
 
-Total time: 3.4s
+Total time: 3.2s
 
 === Hedge tuning ===
 Simple average of Elo and Dixon-Coles (held-out): 0.2019
