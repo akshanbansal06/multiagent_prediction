@@ -12,3 +12,4 @@ mkdir -p results
 } 2>&1 | tee results/run_all.txt
 python -m experiments.significance | tee -a results/run_all.txt
 python -m experiments.cost_scaling | tee -a results/run_all.txt
+python -m experiments.collusion | tee -a results/run_all.txt
